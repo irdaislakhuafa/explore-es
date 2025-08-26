@@ -1,0 +1,49 @@
+services:
+  es-node-0:
+    container_name: es-node-0
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3
+    stdin_open: true
+    tty: true
+    privileged: true
+    volumes:
+      - /tmp/node-0:/tmp
+      - ./node-0/config:/usr/share/elasticsearch/config      
+    network_mode: host
+    # networks:
+    #   - local-es
+    # ports:
+    #   - 9200:9200
+    mem_limit: 2147483648
+  es-node-1:
+    container_name: es-node-1
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3
+    stdin_open: true
+    tty: true
+    privileged: true
+    volumes:
+      - /tmp/node-1:/tmp
+      - ./node-1/config:/usr/share/elasticsearch/config
+    network_mode: host
+    # networks:
+    #   - local-es
+    # ports:
+    #   - 9201:9201
+    mem_limit: 2147483648
+  es-node-2:
+    container_name: es-node-2
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3
+    stdin_open: true
+    tty: true
+    privileged: true
+    volumes:
+      - /tmp/node-2:/tmp
+      - ./node-2/config:/usr/share/elasticsearch/config
+    network_mode: host
+    # networks:
+    #   - local-es
+    # ports:
+    #   - 9202:9202
+    mem_limit: 2147483648
+
+networks:
+  local-es: {}
