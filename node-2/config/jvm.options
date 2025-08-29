@@ -29,8 +29,8 @@
 ## heap to 4 GB, create a new file in the jvm.options.d
 ## directory containing these lines:
 ##
--Xms1g
--Xmx1g
+-Xms128m
+-Xmx128m
 ##
 ## See https://www.elastic.co/guide/en/elasticsearch/reference/8.15/heap-size.html
 ## for more information

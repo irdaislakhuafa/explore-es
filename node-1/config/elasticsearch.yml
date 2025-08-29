@@ -1,6 +1,6 @@
 cluster.name: "es-cluster"
-#network.host: 0.0.0.0
-node.name: node-1
+network.host: 0.0.0.0
+node.name: es-node-1
 http.port: 9201
 
 #----------------------- BEGIN SECURITY AUTO CONFIGURATION -----------------------
@@ -29,12 +29,14 @@ xpack.security.transport.ssl:
 # Create a new cluster with the current node only
 # Additional nodes can still join the cluster later
 cluster.initial_master_nodes:
-  - node-0
-  - node-1
-  - node-2
+  - es-node-0
+  - es-node-1
+  - es-node-2
 
 #----------------------- END SECURITY AUTO CONFIGURATION -------------------------
 
 # discovery.seed_hosts: ["127.0.0.1"]
 discovery.seed_hosts:
-  - 127.0.0.1
+  - es-node-0
+  - es-node-1
+  - es-node-2
