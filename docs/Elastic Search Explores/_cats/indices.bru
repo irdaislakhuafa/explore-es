@@ -1,0 +1,26 @@
+meta {
+  name: indices
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{node_0}}/_cat/indices?v=true
+  body: none
+  auth: none
+}
+
+params:query {
+  v: true
+}
+
+docs {
+  # Response [200]
+  ## Body
+  ```text
+  ip        heap.percent ram.percent cpu load_1m load_5m load_15m node.role   master name
+  127.0.0.1           27          78  22    2.02    1.90     2.41 cdfhilmrstw *      node-1
+  127.0.0.1           21          78  22    2.02    1.90     2.41 cdfhilmrstw -      node-0
+  127.0.0.1           23          76  22    2.02    1.90     2.41 cdfhilmrstw -      node-2
+  ```
+}

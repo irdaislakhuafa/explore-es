@@ -1,0 +1,158 @@
+meta {
+  name: mapping
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{node_1}}/:index_name/_mapping
+  body: none
+  auth: none
+}
+
+params:path {
+  index_name: {{idx_name}}
+}
+
+docs {
+  # Response [200]
+  ## Body
+  ```json
+  {
+    "maktabah_alinarah_articles": {
+      "mappings": {
+        "properties": {
+          "alinarah_id": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "categoryEnglish": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "categoryMalay": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "category_id": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "contentEnglish": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "contentMalay": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "id": {
+            "type": "long"
+          },
+          "is_liked": {
+            "type": "long"
+          },
+          "likes": {
+            "type": "long"
+          },
+          "numbers": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "timestamp": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "titleEnglish": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "titleMalay": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "views": {
+            "type": "long"
+          }
+        }
+      }
+    }
+  }
+  ```
+  
+  # Response [404]
+  ## Body
+  ```json
+  {
+    "error": {
+      "root_cause": [
+        {
+          "type": "index_not_found_exception",
+          "reason": "no such index [maktabah_alinarah_articless]",
+          "index_uuid": "_na_",
+          "resource.type": "index_or_alias",
+          "resource.id": "maktabah_alinarah_articless",
+          "index": "maktabah_alinarah_articless"
+        }
+      ],
+      "type": "index_not_found_exception",
+      "reason": "no such index [maktabah_alinarah_articless]",
+      "index_uuid": "_na_",
+      "resource.type": "index_or_alias",
+      "resource.id": "maktabah_alinarah_articless",
+      "index": "maktabah_alinarah_articless"
+    },
+    "status": 404
+  }
+  ```
+}

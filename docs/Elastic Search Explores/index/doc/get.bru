@@ -1,0 +1,41 @@
+meta {
+  name: get
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{node_0}}/:index_name/_doc/:index_id
+  body: none
+  auth: none
+}
+
+params:path {
+  index_id: 8142
+  index_name: {{idx_name}}
+}
+
+docs {
+  # Request
+  ## Body
+  ```json
+  {
+    "settings": {
+      "index": {
+        "number_of_shards": 5,
+        "number_of_replicas": 5
+      }
+    }
+  }
+  ```
+  
+  # Response [200]
+  ## Body
+  ```json
+  {
+    "acknowledged": true,
+    "shards_acknowledged": true,
+    "index": "maktabah_alinarah_articles"
+  }
+  ```
+}

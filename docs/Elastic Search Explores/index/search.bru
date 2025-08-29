@@ -1,0 +1,510 @@
+meta {
+  name: search
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{node_1}}/:index_name/_search
+  body: json
+  auth: none
+}
+
+params:path {
+  index_name: {{idx_name}}
+}
+
+body:json {
+  // {
+  //   "query": {
+  //     "multi_match": {
+  //       "query": "zrfh",
+  //       "fuzziness": "AUTO",
+  //       "fields": [
+  //         "titleEnglish^2",
+  //         "titleMalay^2",
+  //         "contentEnglish",
+  //         "contentMalay"
+  //       ]
+  //     }
+  //   },
+  //   "highlight": {
+  //     "fields": {
+  //       "titleEnglish": {},
+  //       "contentEnglish": {}
+  //     }
+  //   },
+  //   "size": 2,
+  //   "from": 0,
+  //   "_source": {
+  //     "excludes": [
+  //       "contentEnglish",
+  //       "contentMalay"
+  //     ]
+  //   },
+  //   "aggs": {
+  //     "categoryMalay": {
+  //       "terms": {
+  //         "field": "categoryMalay.keyword"
+  //       }
+  //     },
+  //     "categoryEnglish": {
+  //       "terms": {
+  //         "field": "categoryEnglish.keyword"
+  //       }
+  //     }
+  //   }
+  // }
+  // {
+  //   "size": 1,
+  //   "from": 0,
+  //   "_source": {
+  //     "excludes": [
+  //       "contentEnglish",
+  //       "contentMalay"
+  //     ]
+  //   },
+  //   "query": {
+  //     "function_score": {
+  //       "query": {
+  //         "bool": {
+  //           "should": [
+  //             {
+  //               "multi_match": {
+  //                 "query": "makan babi",
+  //                 "type": "phrase",
+  //                 "slop": 1,
+  //                 "fields": [
+  //                   "titleEnglish^6",
+  //                   "titleMalay^6",
+  //                   "contentEnglish^2",
+  //                   "contentMalay^2"
+  //                 ]
+  //               }
+  //             },
+  //             {
+  //               "multi_match": {
+  //                 "query": "makan babi",
+  //                 "type": "best_fields",
+  //                 "fields": [
+  //                   "titleEnglish^4",
+  //                   "titleMalay^4",
+  //                   "contentEnglish^1.5",
+  //                   "contentMalay^1.5"
+  //                 ],
+  //                 "fuzziness": "AUTO",
+  //                 "prefix_length": 1,
+  //                 "tie_breaker": 0.1,
+  //                 "minimum_should_match": "2<-25% 3<-10%"
+  //               }
+  //             },
+  //             {
+  //               "multi_match": {
+  //                 "query": "makan babi",
+  //                 "type": "bool_prefix",
+  //                 "fields": [
+  //                   "titleEnglish^3",
+  //                   "titleMalay^3",
+  //                   "contentEnglish",
+  //                   "contentMalay"
+  //                 ]
+  //               }
+  //             }
+  //           ],
+  //           "minimum_should_match": 1
+  //         }
+  //       },
+  //       "boost_mode": "sum",
+  //       "score_mode": "sum"
+  //     }
+  //   },
+  //   "highlight": {
+  //     "type": "unified",
+  //     "encoder": "html",
+  //     "number_of_fragments": 1,
+  //     "fragment_size": 100,
+  //     "fields": {
+  //       "contentEnglish": {},
+  //       "contentMalay": {},
+  //       "id": {}
+  //     }
+  //   },
+  //   "aggs": {
+  //     "by_category_en": {
+  //       "terms": {
+  //         "field": "categoryEnglish.keyword",
+  //         "size": 10
+  //       },
+  //       "aggs": {
+  //         "top_relevant": {
+  //           "top_hits": {
+  //             "size": 3,
+  //             "sort": [
+  //               {
+  //                 "_score": "desc"
+  //               }
+  //             ],
+  //             "_source": {
+  //               "includes": [
+  //                 "id",
+  //                 "_id",
+  //                 "titleEnglish",
+  //                 "titleMalay",
+  //                 "categoryEnglish",
+  //                 "categoryMalay"
+  //               ]
+  //             },
+  //             "highlight": {
+  //               "number_of_fragments": 1,
+  //               "fragment_size": 100,
+  //               "fields": {
+  //                 "contentEnglish": {},
+  //                 "contentMalay": {}
+  //               }
+  //             }
+  //           }
+  //         }
+  //       }
+  //     },
+  //     "by_category_ms": {
+  //       "terms": {
+  //         "field": "categoryMalay.keyword",
+  //         "size": 10
+  //       },
+  //       "aggs": {
+  //         "top_relevant": {
+  //           "top_hits": {
+  //             "size": 3,
+  //             "sort": [
+  //               {
+  //                 "_score": "desc"
+  //               }
+  //             ],
+  //             "_source": {
+  //               "includes": [
+  //                 "id",
+  //                 "_id",
+  //                 "category_id",
+  //                 "titleEnglish",
+  //                 "titleMalay",
+  //                 "categoryEnglish",
+  //                 "categoryMalay"
+  //               ]
+  //             },
+  //             "highlight": {
+  //               "number_of_fragments": 1,
+  //               "fragment_size": 100,
+  //               "fields": {
+  //                 "contentEnglish": {},
+  //                 "contentMalay": {}
+  //               }
+  //             }
+  //           }
+  //         }
+  //       }
+  //     }
+  //   }
+  // }
+  
+  {
+    "size": 1,
+    "from": 0,
+    "_source": {
+      "excludes": [
+        "contentEnglish",
+        "contentMalay"
+      ]
+    },
+    "query": {
+      "function_score": {
+        "query": {
+          "bool": {
+            "must": [
+              null,
+              null
+            ],
+            "must_not": [],
+            "should": [
+              {
+                "multi_match": {
+                  "query": "Afiyah",
+                  "type": "phrase",
+                  "slop": 1,
+                  "fields": [
+                    "titleEnglish^6",
+                    "titleMalay^6",
+                    "contentEnglish^2",
+                    "contentMalay^2"
+                  ]
+                }
+              },
+              {
+                "multi_match": {
+                  "query": "Afiyah",
+                  "type": "best_fields",
+                  "fields": [
+                    "titleEnglish^4",
+                    "titleMalay^4",
+                    "contentEnglish^1.5",
+                    "contentMalay^1.5"
+                  ],
+                  "fuzziness": "AUTO",
+                  "prefix_length": 1,
+                  "tie_breaker": 0.1,
+                  "minimum_should_match": "2<-25% 3<-10%"
+                }
+              },
+              {
+                "multi_match": {
+                  "query": "Afiyah",
+                  "type": "bool_prefix",
+                  "fields": [
+                    "titleEnglish^3",
+                    "titleMalay^3",
+                    "contentEnglish",
+                    "contentMalay"
+                  ]
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        "boost_mode": "sum",
+        "score_mode": "sum"
+      }
+    },
+    "highlight": {
+      "type": "unified",
+      "encoder": "html",
+      "number_of_fragments": 1,
+      "fragment_size": 150,
+      "fields": {
+        "contentEnglish": {},
+        "contentMalay": {},
+        "id": {}
+      }
+    },
+    "aggs": {
+      "by_category_en": {
+        "terms": {
+          "field": "categoryEnglish.keyword",
+          "size": 15
+        },
+        "aggs": {
+          "top_relevant": {
+            "top_hits": {
+              "size": 3,
+              "sort": [
+                {
+                  "_score": "desc"
+                }
+              ],
+              "_source": {
+                "includes": [
+                  "_id",
+                  "id",
+                  "category_id",
+                  "titleEnglish",
+                  "titleMalay",
+                  "categoryEnglish",
+                  "categoryMalay"
+                ]
+              },
+              "highlight": {
+                "encoder": "html",
+                "number_of_fragments": 1,
+                "fragment_size": 150,
+                "fields": {
+                  "contentEnglish": {},
+                  "contentMalay": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "by_category_ms": {
+        "terms": {
+          "field": "categoryMalay.keyword",
+          "size": 15
+        },
+        "aggs": {
+          "top_relevant": {
+            "top_hits": {
+              "size": 3,
+              "sort": [
+                {
+                  "_score": "desc"
+                }
+              ],
+              "_source": {
+                "includes": [
+                  "id",
+                  "_id",
+                  "category_id",
+                  "titleEnglish",
+                  "titleMalay",
+                  "categoryEnglish",
+                  "categoryMalay"
+                ]
+              },
+              "highlight": {
+                "encoder": "html",
+                "number_of_fragments": 1,
+                "fragment_size": 150,
+                "fields": {
+                  "contentEnglish": {},
+                  "contentMalay": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+docs {
+  # Response [200]
+  ## Body
+  ```json
+  {
+    "maktabah_alinarah_articles": {
+      "mappings": {
+        "properties": {
+          "alinarah_id": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "categoryEnglish": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "categoryMalay": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "category_id": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "contentEnglish": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "contentMalay": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "id": {
+            "type": "long"
+          },
+          "is_liked": {
+            "type": "long"
+          },
+          "likes": {
+            "type": "long"
+          },
+          "numbers": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "timestamp": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "titleEnglish": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "titleMalay": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "views": {
+            "type": "long"
+          }
+        }
+      }
+    }
+  }
+  ```
+  
+  # Response [404]
+  ## Body
+  ```json
+  {
+    "error": {
+      "root_cause": [
+        {
+          "type": "index_not_found_exception",
+          "reason": "no such index [maktabah_alinarah_articless]",
+          "index_uuid": "_na_",
+          "resource.type": "index_or_alias",
+          "resource.id": "maktabah_alinarah_articless",
+          "index": "maktabah_alinarah_articless"
+        }
+      ],
+      "type": "index_not_found_exception",
+      "reason": "no such index [maktabah_alinarah_articless]",
+      "index_uuid": "_na_",
+      "resource.type": "index_or_alias",
+      "resource.id": "maktabah_alinarah_articless",
+      "index": "maktabah_alinarah_articless"
+    },
+    "status": 404
+  }
+  ```
+}

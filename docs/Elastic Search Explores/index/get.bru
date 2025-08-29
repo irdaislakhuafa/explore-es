@@ -1,0 +1,73 @@
+meta {
+  name: get
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{node_1}}/:index_name
+  body: none
+  auth: none
+}
+
+params:path {
+  index_name: {{idx_name}}
+}
+
+docs {
+  # Response [200]
+  ## Body
+  ```json
+  {
+    "maktabah_alinarah_articles": {
+      "aliases": {},
+      "mappings": {},
+      "settings": {
+        "index": {
+          "routing": {
+            "allocation": {
+              "include": {
+                "_tier_preference": "data_content"
+              }
+            }
+          },
+          "number_of_shards": "1",
+          "provided_name": "maktabah_alinarah_articles",
+          "creation_date": "1756200423921",
+          "number_of_replicas": "1",
+          "uuid": "5Kw3UqwdSveOR5nLCErJ0g",
+          "version": {
+            "created": "8512000"
+          }
+        }
+      }
+    }
+  }
+  ```
+  
+  # Response [404]
+  ## Body
+  ```json
+  {
+    "error": {
+      "root_cause": [
+        {
+          "type": "index_not_found_exception",
+          "reason": "no such index [maktabah_alinarah_articless]",
+          "index_uuid": "_na_",
+          "resource.type": "index_or_alias",
+          "resource.id": "maktabah_alinarah_articless",
+          "index": "maktabah_alinarah_articless"
+        }
+      ],
+      "type": "index_not_found_exception",
+      "reason": "no such index [maktabah_alinarah_articless]",
+      "index_uuid": "_na_",
+      "resource.type": "index_or_alias",
+      "resource.id": "maktabah_alinarah_articless",
+      "index": "maktabah_alinarah_articless"
+    },
+    "status": 404
+  }
+  ```
+}

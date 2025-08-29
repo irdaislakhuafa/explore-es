@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Elastic Search Explores",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

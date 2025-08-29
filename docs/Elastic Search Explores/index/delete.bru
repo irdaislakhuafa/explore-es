@@ -1,0 +1,51 @@
+meta {
+  name: delete
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{node_1}}/:index_name
+  body: none
+  auth: none
+}
+
+params:path {
+  index_name: {{idx_name}}
+}
+
+docs {
+  # Response [200]
+  ## Body
+  ```json
+  {
+    "acknowledged": true
+  }
+  ```
+  
+  # Response [404]
+  ## Body
+  ```json
+  {
+    "error": {
+      "root_cause": [
+        {
+          "type": "index_not_found_exception",
+          "reason": "no such index [maktabah_alinarah_articles]",
+          "resource.type": "index_or_alias",
+          "resource.id": "maktabah_alinarah_articles",
+          "index_uuid": "_na_",
+          "index": "maktabah_alinarah_articles"
+        }
+      ],
+      "type": "index_not_found_exception",
+      "reason": "no such index [maktabah_alinarah_articles]",
+      "resource.type": "index_or_alias",
+      "resource.id": "maktabah_alinarah_articles",
+      "index_uuid": "_na_",
+      "index": "maktabah_alinarah_articles"
+    },
+    "status": 404
+  }
+  ```
+}

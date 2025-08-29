@@ -1,0 +1,51 @@
+meta {
+  name: create
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{node_0}}/:index_name
+  body: json
+  auth: none
+}
+
+params:path {
+  index_name: {{idx_name}}
+}
+
+body:json {
+  {
+    "settings": {
+      "index": {
+        "number_of_shards": 5,
+        "number_of_replicas": 3
+      }
+    }
+  }
+}
+
+docs {
+  # Request
+  ## Body
+  ```json
+  {
+    "settings": {
+      "index": {
+        "number_of_shards": 5,
+        "number_of_replicas": 5
+      }
+    }
+  }
+  ```
+  
+  # Response [200]
+  ## Body
+  ```json
+  {
+    "acknowledged": true,
+    "shards_acknowledged": true,
+    "index": "maktabah_alinarah_articles"
+  }
+  ```
+}
