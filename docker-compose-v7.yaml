@@ -1,0 +1,67 @@
+services:
+  es-node-0:
+    container_name: es-node-0
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.1.1
+    stdin_open: true
+    tty: true
+    environment:
+      - cluster.name=docker-cluster
+      - http.port=9200
+      - node.name=es-node-0
+      - node.master=true
+      - node.data=true
+      - node.ingest=true
+      - network.host=0.0.0.0
+      - discovery.seed_hosts=es-node-0,es-node-1,es-node-2
+      - cluster.initial_master_nodes=es-node-0,es-node-1,es-node-2
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - 9200:9200
+    networks:
+      - es-711
+    mem_limit: 1024m
+  es-node-1:
+    container_name: es-node-1
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.1.1
+    stdin_open: true
+    tty: true
+    environment:
+      - cluster.name=docker-cluster
+      - http.port=9201
+      - node.name=es-node-1
+      - node.master=true
+      - node.data=true
+      - node.ingest=true
+      - network.host=0.0.0.0
+      - discovery.seed_hosts=es-node-0,es-node-1,es-node-2
+      - cluster.initial_master_nodes=es-node-0,es-node-1,es-node-2
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - 9201:9201
+    networks:
+      - es-711
+    mem_limit: 1024m
+  es-node-2:
+    container_name: es-node-2
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.1.1
+    stdin_open: true
+    tty: true
+    environment:
+      - cluster.name=docker-cluster
+      - http.port=9202
+      - node.name=es-node-2
+      - node.master=true
+      - node.data=true
+      - node.ingest=true
+      - network.host=0.0.0.0
+      - discovery.seed_hosts=es-node-0,es-node-1,es-node-2
+      - cluster.initial_master_nodes=es-node-0,es-node-1,es-node-2
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - 9202:9202
+    networks:
+      - es-711
+    mem_limit: 1024m
+
+networks:
+  es-711: {}
